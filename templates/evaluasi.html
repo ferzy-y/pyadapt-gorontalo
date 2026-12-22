@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Evaluasi Model AI — {{ app_info.nama_aplikasi }}{% endblock %}
+
+{% block content %}
+{% if evaluasi %}
+<div class="card">
+  <h2>Evaluasi Model Prediksi AI (Tugas 4)</h2>
+  <p class="muted">
+    Ringkasan pelatihan dan pengujian model menggunakan dataset simulasi realistis ({{ evaluasi.jumlah_data_total }} data siswa: {{ evaluasi.jumlah_data_latih }} latih, {{ evaluasi.jumlah_data_uji }} uji).
+  </p>
+
+  <div class="grid-4" style="margin-top: 1rem;">
+    <div class="stat-box">
+      <div class="stat-label">Model Terintegrasi</div>
+      <div class="stat-value" style="font-size: 1.15rem;">{{ evaluasi.model_utama }}</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Accuracy</div>
+      <div class="stat-value" style="color: #047857;">{{ evaluasi.metrik_utama.accuracy }}%</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Precision (Macro)</div>
+      <div class="stat-value">{{ evaluasi.metrik_utama.precision }}%</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">F1-Score (Macro)</div>
+      <div class="stat-value">{{ evaluasi.metrik_utama.f1_score }}%</div>
+    </div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h3>Perbandingan Model Klasifikasi</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Accuracy</th>
+          <th>Precision</th>
+          <th>Recall</th>
+          <th>F1-Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in evaluasi.perbandingan_model %}
+        <tr>
+          <td><strong>{{ m.nama_model }}</strong>{% if m.nama_model == evaluasi.model_utama %} (Aktif){% endif %}</td>
+          <td>{{ m.accuracy }}%</td>
+          <td>{{ m.precision }}%</td>
+          <td>{{ m.recall }}%</td>
+          <td>{{ m.f1_score }}%</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Feature Importance (Random Forest)</h3>
+    <p class="muted">Kontribusi tiap fitur aktivitas siswa terhadap keputusan prediksi AI:</p>
+    {% for fi in evaluasi.feature_importance %}
+      <div class="progress-row">
+        <div class="progress-header">
+          <span><code>{{ fi.fitur }}</code></span>
+          <span>{{ fi.bobot }}%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width: {{ fi.bobot }}%;"></div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="card">
+  <h3>Confusion Matrix ({{ evaluasi.model_utama }})</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Aktual \ Prediksi</th>
+        {% for k in evaluasi.kelas %}
+          <th>{{ k }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in evaluasi.metrik_utama.confusion_matrix %}
+      <tr>
+        <th>{{ evaluasi.kelas[loop.index0] }}</th>
+        {% for val in row %}
+          <td>{{ val }}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="card">
+  <h2>Data Evaluasi Belum Tersedia</h2>
+  <p>Jalankan <code>python train_model.py</code> terlebih dahulu untuk menghasilkan model dan laporan evaluasi.</p>
+</div>
+{% endif %}
+{% endblock %}

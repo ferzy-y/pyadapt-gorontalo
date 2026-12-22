@@ -1,0 +1,139 @@
+{
+  "model_utama": "Random Forest",
+  "jumlah_data_total": 300,
+  "jumlah_data_latih": 240,
+  "jumlah_data_uji": 60,
+  "fitur": [
+    "skor_kuis",
+    "waktu_pengerjaan",
+    "jumlah_hint",
+    "waktu_baca_materi"
+  ],
+  "kelas": [
+    "Rendah",
+    "Sedang",
+    "Tinggi"
+  ],
+  "distribusi_kelas": {
+    "Tinggi": 100,
+    "Rendah": 100,
+    "Sedang": 100
+  },
+  "metrik_utama": {
+    "nama_model": "Random Forest",
+    "accuracy": 96.67,
+    "precision": 96.83,
+    "recall": 96.67,
+    "f1_score": 96.62,
+    "confusion_matrix": [
+      [
+        20,
+        0,
+        0
+      ],
+      [
+        1,
+        18,
+        1
+      ],
+      [
+        0,
+        0,
+        20
+      ]
+    ]
+  },
+  "perbandingan_model": [
+    {
+      "nama_model": "Random Forest",
+      "accuracy": 96.67,
+      "precision": 96.83,
+      "recall": 96.67,
+      "f1_score": 96.62,
+      "confusion_matrix": [
+        [
+          20,
+          0,
+          0
+        ],
+        [
+          1,
+          18,
+          1
+        ],
+        [
+          0,
+          0,
+          20
+        ]
+      ]
+    },
+    {
+      "nama_model": "Decision Tree",
+      "accuracy": 93.33,
+      "precision": 93.8,
+      "recall": 93.33,
+      "f1_score": 93.27,
+      "confusion_matrix": [
+        [
+          19,
+          0,
+          1
+        ],
+        [
+          2,
+          17,
+          1
+        ],
+        [
+          0,
+          0,
+          20
+        ]
+      ]
+    },
+    {
+      "nama_model": "Gaussian Naive Bayes",
+      "accuracy": 96.67,
+      "precision": 96.83,
+      "recall": 96.67,
+      "f1_score": 96.62,
+      "confusion_matrix": [
+        [
+          20,
+          0,
+          0
+        ],
+        [
+          1,
+          18,
+          1
+        ],
+        [
+          0,
+          0,
+          20
+        ]
+      ]
+    }
+  ],
+  "feature_importance": [
+    {
+      "fitur": "skor_kuis",
+      "bobot": 44.94
+    },
+    {
+      "fitur": "jumlah_hint",
+      "bobot": 24.69
+    },
+    {
+      "fitur": "waktu_pengerjaan",
+      "bobot": 16.28
+    },
+    {
+      "fitur": "waktu_baca_materi",
+      "bobot": 14.09
+    }
+  ],
+  "classification_report": "              precision    recall  f1-score   support\n\n      Rendah       0.95      1.00      0.98        20\n      Sedang       1.00      0.90      0.95        20\n      Tinggi       0.95      1.00      0.98        20\n\n    accuracy                           0.97        60\n   macro avg       0.97      0.97      0.97        60\nweighted avg       0.97      0.97      0.97        60\n"
+}

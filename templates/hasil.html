@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Hasil & Prediksi AI — {{ app_info.nama_aplikasi }}{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+    <div>
+      <h2 style="margin-bottom: 0.25rem;">Hasil Belajar &amp; Prediksi Model AI</h2>
+      <p class="muted" style="margin: 0;">
+        Siswa: <strong>{{ siswa_nama or 'Siswa SMK Gorontalo' }}</strong> ({{ siswa_sekolah or 'SMKN 1 Gorontalo' }})
+      </p>
+    </div>
+    <div>
+      <span class="badge {{ rekomendasi_info.badge_class }}" style="font-size: 1rem; padding: 0.45rem 1rem;">
+        Prediksi Kemampuan: {{ hasil.prediksi }}
+      </span>
+    </div>
+  </div>
+
+  <div class="grid-4" style="margin-top: 1.25rem;">
+    <div class="stat-box">
+      <div class="stat-label">Skor Kuis</div>
+      <div class="stat-value">{{ hasil.skor_kuis }} / 100</div>
+      <div class="muted">{{ hasil.benar }} dari {{ hasil.total_soal }} benar</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Waktu Pengerjaan</div>
+      <div class="stat-value">{{ hasil.waktu_pengerjaan }} dtk</div>
+      <div class="muted">Fitur Input AI</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Jumlah Hint</div>
+      <div class="stat-value">{{ hasil.jumlah_hint }}</div>
+      <div class="muted">Fitur Input AI</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Waktu Baca Materi</div>
+      <div class="stat-value">{{ hasil.waktu_baca_materi }} dtk</div>
+      <div class="muted">Fitur Input AI</div>
+    </div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h3>Distribusi Probabilitas Prediksi AI</h3>
+    <p class="muted">
+      Dihitung secara <em>real-time</em> oleh <code>model_adaptif.pkl</code> (Random Forest Classifier):
+    </p>
+    {% for label, css_key in [('Rendah', 'low'), ('Sedang', 'medium'), ('Tinggi', 'high')] %}
+      {% set pct = hasil.probabilitas.get(label, 0) %}
+      <div class="progress-row">
+        <div class="progress-header">
+          <span>Kelas {{ label }}</span>
+          <span>{{ pct }}%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill {{ css_key }}" style="width: {{ pct }}%;"></div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="card">
+    <h3>Keputusan Mekanisme Adaptasi</h3>
+    <p><strong>Strategi Terpilih:</strong> {{ rekomendasi_info.judul_strategi }}</p>
+    <p class="muted">{{ rekomendasi_info.pesan_adaptif }}</p>
+    <div class="actions-row">
+      <a href="{{ url_for('rekomendasi') }}" class="btn btn-primary">Buka Rekomendasi Pembelajaran &rarr;</a>
+      {% if hasil.prediksi != 'Tinggi' %}
+        <a href="{{ url_for('kuis') }}" class="btn btn-outline">Ulangi Kuis</a>
+      {% else %}
+        <span class="badge badge-high" style="display: inline-flex; align-items: center;">
+          Kuis Tuntas — Tidak Perlu Mengulang
+        </span>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Rincian &amp; Pembahasan Jawaban Kuis</h3>
+  <div style="overflow-x: auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Pertanyaan</th>
+          <th>Jawaban Anda</th>
+          <th>Kunci</th>
+          <th>Status</th>
+          <th>Pembahasan</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in hasil.detail_jawaban %}
+        <tr>
+          <td>{{ item.id }}</td>
+          <td>{{ item.pertanyaan }}</td>
+          <td><strong>{{ item.jawaban_siswa }}</strong></td>
+          <td><strong>{{ item.jawaban_benar }}</strong></td>
+          <td>
+            {% if item.is_benar %}
+              <span class="status-ok">Benar</span>
+            {% else %}
+              <span class="status-wrong">Salah</span>
+            {% endif %}
+          </td>
+          <td>{{ item.pembahasan }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

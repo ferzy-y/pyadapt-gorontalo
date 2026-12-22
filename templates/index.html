@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Beranda — {{ app_info.nama_aplikasi }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>{{ app_info.subjudul }}</h1>
+  <p>
+    Aplikasi pembelajaran adaptif berbasis <strong>Random Forest Classifier</strong> yang memprediksi tingkat kemampuan siswa secara otomatis dari hasil kuis, waktu pengerjaan, penggunaan petunjuk, dan durasi membaca materi.
+  </p>
+</section>
+
+<div class="grid-2">
+  <div class="card">
+    <h2>Mulai Sesi Belajar</h2>
+    <p class="muted">
+      Masukkan identitas singkat Anda untuk memulai alur belajar adaptif (Materi → Kuis → Prediksi AI → Rekomendasi).
+    </p>
+    <form method="POST" action="{{ url_for('index') }}">
+      <div class="form-group">
+        <label for="nama_siswa">Nama Siswa</label>
+        <input
+          type="text"
+          id="nama_siswa"
+          name="nama_siswa"
+          class="form-control"
+          placeholder="Contoh: Rahmat Hidayat"
+          value="{{ siswa_nama }}"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="sekolah">Satuan Pendidikan / Kelas (Provinsi Gorontalo)</label>
+        <input
+          type="text"
+          id="sekolah"
+          name="sekolah"
+          class="form-control"
+          placeholder="Contoh: SMKN 1 Gorontalo — X PPLG 1"
+          value="{{ siswa_sekolah or 'SMKN 1 Gorontalo — X PPLG 1' }}"
+          required
+        />
+      </div>
+      <div class="actions-row">
+        <button type="submit" class="btn btn-primary">Mulai Pelajari Materi &rarr;</button>
+        {% if has_result %}
+          <a href="{{ url_for('hasil') }}" class="btn btn-outline">Lihat Hasil Terakhir</a>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Informasi Proyek & Model AI</h2>
+    <p><strong>Mata Pelajaran:</strong> {{ app_info.mata_pelajaran }}</p>
+    <p><strong>Topik Fokus:</strong> {{ app_info.topik }}</p>
+    <p><strong>Konteks Kasus:</strong> {{ app_info.konteks_sekolah }}</p>
+    {% if evaluasi_ringkas %}
+      <div class="grid-2" style="margin-top: 1rem;">
+        <div class="stat-box">
+          <div class="stat-label">Model AI Terintegrasi</div>
+          <div class="stat-value" style="font-size: 1.15rem;">{{ evaluasi_ringkas.model_utama }}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Akurasi Uji (Tugas 4)</div>
+          <div class="stat-value" style="color: #047857;">{{ evaluasi_ringkas.metrik_utama.accuracy }}%</div>
+        </div>
+      </div>
+      <div class="actions-row">
+        <a href="{{ url_for('evaluasi') }}" class="btn btn-outline btn-sm">Lihat Detail Evaluasi Model</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card">
+  <h2>Bagaimana Mekanisme Adaptasi Bekerja?</h2>
+  <div class="grid-3">
+    <div class="stat-box" style="text-align: left;">
+      <span class="badge badge-low">Prediksi Rendah</span>
+      <h3 style="margin: 0.6rem 0 0.35rem;">Penguatan Dasar</h3>
+      <p class="muted" style="margin: 0;">
+        Sistem memberikan penjelasan ulang dengan analogi sederhana, bedah kode langkah demi langkah, dan latihan terbimbing.
+      </p>
+    </div>
+    <div class="stat-box" style="text-align: left;">
+      <span class="badge badge-medium">Prediksi Sedang</span>
+      <h3 style="margin: 0.6rem 0 0.35rem;">Latihan Terarah</h3>
+      <p class="muted" style="margin: 0;">
+        Sistem memberikan tips debugging, studi kasus lokal Gorontalo, dan soal latihan tambahan untuk menaikkan ketelitian.
+      </p>
+    </div>
+    <div class="stat-box" style="text-align: left;">
+      <span class="badge badge-high">Prediksi Tinggi</span>
+      <h3 style="margin: 0.6rem 0 0.35rem;">Materi &amp; Tantangan Lanjutan</h3>
+      <p class="muted" style="margin: 0;">
+        Sistem membuka materi lanjutan (Nested Loop) dan tantangan mini-project pemrograman Python.
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

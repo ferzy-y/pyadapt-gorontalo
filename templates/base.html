@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}{{ app_info.nama_aplikasi }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="{{ url_for('index') }}">
+        {{ app_info.nama_aplikasi }}
+        <span class="brand-pill">AI Adaptif</span>
+      </a>
+      <div class="nav-links">
+        <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">1. Beranda</a>
+        <a href="{{ url_for('materi') }}" class="{% if request.endpoint == 'materi' %}active{% endif %}">2. Materi</a>
+        <a href="{{ url_for('kuis') }}" class="{% if request.endpoint == 'kuis' %}active{% endif %}">
+          3. Kuis{% if is_tinggi %} (Tuntas){% endif %}
+        </a>
+        <a href="{{ url_for('hasil') }}" class="{% if request.endpoint == 'hasil' %}active{% endif %}">4. Hasil AI</a>
+        <a href="{{ url_for('rekomendasi') }}" class="{% if request.endpoint == 'rekomendasi' %}active{% endif %}">5. Rekomendasi</a>
+        <a href="{{ url_for('evaluasi') }}" class="{% if request.endpoint == 'evaluasi' %}active{% endif %}">Evaluasi Model</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert-banner alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    {{ app_info.nama_aplikasi }} — {{ app_info.mata_kuliah }} | {{ app_info.program_studi }}
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

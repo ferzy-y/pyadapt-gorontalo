@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Rekomendasi Adaptif — {{ app_info.nama_aplikasi }}{% endblock %}
+
+{% block content %}
+<div class="card">
+  <span class="badge {{ konten.badge_class }}">Rekomendasi Level: {{ konten.level }}</span>
+  <h2 style="margin-top: 0.65rem; margin-bottom: 0.4rem;">{{ konten.judul_strategi }}</h2>
+  <p>{{ konten.pesan_adaptif }}</p>
+
+  <h3 style="margin-top: 1rem;">Target Belajar Anda Sekarang:</h3>
+  <ul>
+    {% for target in konten.tujuan_belajar %}
+      <li>{{ target }}</li>
+    {% endfor %}
+  </ul>
+</div>
+
+{% for bagian in konten.materi_tambahan %}
+<article class="card">
+  <h3>{{ bagian.judul }}</h3>
+  <p>{{ bagian.isi }}</p>
+  <pre class="code-block"><code>{{ bagian.kode }}</code></pre>
+</article>
+{% endfor %}
+
+<div class="card">
+  <h3>Latihan Interaktif Khusus Level {{ konten.level }}</h3>
+  <p class="muted">Uji pemahaman Anda terhadap materi rekomendasi di atas secara langsung:</p>
+
+  {% for lat in konten.latihan_interaktif %}
+  {% set idx = loop.index %}
+  <div style="padding: 1rem; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 1rem;">
+    <p style="margin-top: 0;"><strong>Latihan {{ idx }}:</strong> {{ lat.pertanyaan }}</p>
+    {% for pil in lat.pilihan %}
+    <label class="option-label">
+      <input type="radio" name="latihan_{{ idx }}" value="{{ pil }}" />
+      <span>{{ pil }}</span>
+    </label>
+    {% endfor %}
+    <button
+      type="button"
+      class="btn btn-teal btn-sm btn-check-practice"
+      data-index="{{ idx }}"
+      data-benar="{{ lat.jawaban_benar }}"
+      data-penjelasan="{{ lat.penjelasan }}"
+    >
+      Periksa Jawaban
+    </button>
+    <div id="feedback-{{ idx }}" class="practice-feedback"></div>
+  </div>
+  {% endfor %}
+
+  <div class="actions-row">
+    <a href="{{ url_for('hasil') }}" class="btn btn-outline">&larr; Kembali ke Hasil AI</a>
+    {% if hasil.prediksi != 'Tinggi' %}
+      <a href="{{ url_for('kuis') }}" class="btn btn-primary">Coba Kuis Lagi untuk Naik Level</a>
+    {% else %}
+      <span class="badge badge-high" style="display: inline-flex; align-items: center;">
+        Selamat! Anda Sudah Tuntas di Kelas Tinggi (Tidak Perlu Ulang Kuis)
+      </span>
+    {% endif %}
+    <a href="{{ url_for('reset') }}" class="btn btn-outline">Mulai Sesi Baru</a>
+  </div>
+</div>
+{% endblock %}
